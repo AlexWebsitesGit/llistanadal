@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Llista de Nadal</title>
+<meta name="claude:search" content="Llista de regals de Nadal interactiva en català. Toca cada regal per marcar-lo com a aconseguit i es tatxa amb una ratlla. Fons verd pi amb llums de Nadal i colors rojos. També es pot veure com una carta o checklist de Nadal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: una sola columna centrada, garlanda de llums a dalt i targetes grans tàctils per a cada regal */
+:root {
+  --bg: #eaf3ef;
+  --surface: #ffffff;
+  --fg: #16332a;
+  --muted: #5f7b6f;
+  --accent: #c8312f;
+  --gold: #b3821f;
+  --border: #cde0d6;
+  --wire: #7a9a8b;
+  --bulb-a: #c8312f;
+  --bulb-b: #e0a92a;
+  --bulb-c: #2f8f5b;
+  --bulb-d: #3d7fd1;
+  --font-display: "Mountains of Christmas", "Trebuchet MS", cursive, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e2119;
+    --surface: #17322a;
+    --fg: #eef5ef;
+    --muted: #9fbbad;
+    --accent: #ff6b5e;
+    --gold: #eac46b;
+    --border: #2b4c3f;
+    --wire: #4d7261;
+    --bulb-a: #ff6b5e;
+    --bulb-b: #f2c75a;
+    --bulb-c: #5fcf8f;
+    --bulb-d: #6fa8f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e2119;
+  --surface: #17322a;
+  --fg: #eef5ef;
+  --muted: #9fbbad;
+  --accent: #ff6b5e;
+  --gold: #eac46b;
+  --border: #2b4c3f;
+  --wire: #4d7261;
+  --bulb-a: #ff6b5e;
+  --bulb-b: #f2c75a;
+  --bulb-c: #5fcf8f;
+  --bulb-d: #6fa8f0;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  padding-block: 0 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 560px; margin: 0 auto; }
+
+/* Garlanda */
+.lights {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 4px;
+  margin: 0 -4px;
+  height: 46px;
+}
+.lights::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: var(--wire);
+}
+.lights span {
+  position: relative;
+  width: 14px; height: 20px;
+  margin-top: 2px;
+  border-radius: 50% 50% 55% 55%;
+  background: var(--bulb-a);
+  box-shadow: 0 0 14px 2px color-mix(in srgb, currentColor 55%, transparent);
+  color: var(--bulb-a);
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.lights span::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -5px;
+  width: 6px; height: 6px;
+  transform: translateX(-50%);
+  background: var(--wire);
+  border-radius: 1px;
+}
+.lights span:nth-child(4n+2) { background: var(--bulb-b); color: var(--bulb-b); animation-delay: -.8s; }
+.lights span:nth-child(4n+3) { background: var(--bulb-c); color: var(--bulb-c); animation-delay: -1.6s; }
+.lights span:nth-child(4n+4) { background: var(--bulb-d); color: var(--bulb-d); animation-delay: -2.4s; }
+.lights span:nth-child(odd) { margin-top: 8px; }
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+/* Capçalera */
+header { padding-top: 1.5rem; padding-bottom: 1.75rem; }
+.eyebrow {
+  font-weight: 800;
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 11vw, 3.8rem);
+  line-height: 1.02;
+  margin: .25rem 0 .6rem;
+  text-wrap: balance;
+}
+.lead { color: var(--muted); max-width: 40ch; margin: 0; }
+
+/* Llista */
+ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .9rem; }
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  cursor: pointer;
+  transition: border-color .25s ease, transform .15s ease, opacity .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.item:hover { border-color: var(--accent); }
+.item:active { transform: scale(.985); }
+.item:has(input:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+.item input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+}
+
+.icon {
+  flex: none;
+  width: 44px; height: 44px;
+  color: var(--accent);
+  transition: color .3s ease;
+}
+.icon svg { width: 100%; height: 100%; display: block; }
+
+.txt-wrap { flex: 1; min-width: 0; }
+.txt {
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 3px;
+  transition: background-size .45s cubic-bezier(.6, 0, .2, 1), color .3s ease;
+}
+.sub {
+  display: block;
+  font-size: .9rem;
+  color: var(--muted);
+  min-height: 1.35em;
+}
+
+.box {
+  flex: none;
+  width: 34px; height: 34px;
+  border: 2.5px solid var(--border);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+.item:hover .box { border-color: var(--accent); }
+.box svg { width: 18px; height: 18px; }
+.box path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset .35s ease .1s;
+}
+
+.item:has(input:checked) { border-color: var(--border); opacity: .82; }
+.item input:checked ~ .txt-wrap .txt { background-size: 100% 3px; color: var(--muted); }
+.item input:checked ~ .box { background: var(--accent); border-color: var(--accent); color: #fff; }
+.item input:checked ~ .box path { stroke-dashoffset: 0; }
+.item input:checked ~ .icon { color: var(--muted); }
+
+/* Progrés */
+.progress {
+  margin-top: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .95rem;
+}
+.bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width .5s ease;
+}
+.done {
+  margin: 1.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+@media (max-width: 420px) {
+  .item { padding: 1rem; gap: .8rem; }
+  .icon { width: 38px; height: 38px; }
+  .txt { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lights span { animation: none; }
+  .item, .txt, .box, .box path, .bar i, .icon { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <div class="eyebrow">Nadal 2026</div>
+    <h1>La meva llista de Nadal</h1>
+    <p class="lead">Toca un regal quan el tinguis i quedarà tatxat.</p>
+  </header>
+
+  <ul>
+    <li>
+      <label class="item" for="regal-patinet">
+        <input type="checkbox" id="regal-patinet">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="37" r="5"/>
+            <circle cx="38" cy="37" r="5"/>
+            <path d="M15 37h18"/>
+            <path d="M38 37L33 8"/>
+            <path d="M28 8h10"/>
+          </svg>
+        </span>
+        <span class="txt-wrap"><span class="txt">Un patinet</span></span>
+        <span class="box" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+        </span>
+      </label>
+    </li>
+    <li>
+      <label class="item" for="regal-bbva">
+        <input type="checkbox" id="regal-bbva">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="10" width="38" height="28" rx="5"/>
+            <path d="M5 19h38"/>
+            <path d="M11 30h10"/>
+          </svg>
+        </span>
+        <span class="txt-wrap"><span class="txt">Un compte de BBVA</span></span>
+        <span class="box" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+        </span>
+      </label>
+    </li>
+  </ul>
+
+  <div class="progress" aria-live="polite">
+    <span id="count">0 de 2 regals</span>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  </div>
+  <p class="done" id="done" hidden>Tot aconseguit! Bon Nadal!</p>
+</div>
+
+<script>
+(function () {
+  var KEY = "llista-nadal-2026";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll(".item input"));
+  var count = document.getElementById("count");
+  var fill = document.getElementById("fill");
+  var done = document.getElementById("done");
+
+  function update() {
+    var n = inputs.filter(function (i) { return i.checked; }).length;
+    var total = inputs.length;
+    count.textContent = n + " de " + total + (total === 1 ? " regal" : " regals");
+    fill.style.width = (n / total * 100) + "%";
+    done.hidden = n !== total;
+  }
+
+  inputs.forEach(function (input) {
+    input.checked = !!saved[input.id];
+    input.addEventListener("change", function () {
+      saved[input.id] = input.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+
+</body></html>
